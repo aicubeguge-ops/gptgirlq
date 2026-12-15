@@ -1,0 +1,89 @@
+# Blender 4.3.2 MTL File: '06-Rig.blend'
+# www.blender.org
+
+newmtl Luna.Amethyst
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd ../Textures/2K/BaseColor.png
+norm ../Textures/2K/Normal.png
+
+newmtl Luna.Iris
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.080000 0.080000 0.080000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd ../Textures/2K/BaseColor.png
+norm ../Textures/2K/Normal.png
+
+newmtl Luna.Moonlight
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd ../Textures/2K/BaseColor.png
+norm ../Textures/2K/Normal.png
+
+newmtl Luna.Peach
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd ../Textures/2K/BaseColor.png
+norm ../Textures/2K/Normal.png
+
+newmtl Luna.Pearl
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd ../Textures/2K/BaseColor.png
+norm ../Textures/2K/Normal.png
+
+newmtl Luna.Satin
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd ../Textures/2K/BaseColor.png
+norm ../Textures/2K/Normal.png
+
+newmtl Luna.Silver
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd ../Textures/2K/BaseColor.png
+norm ../Textures/2K/Normal.png
+
+newmtl Luna.Wing
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd ../Textures/2K/BaseColor.png
+norm ../Textures/2K/Normal.png

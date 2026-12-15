@@ -1,0 +1,25 @@
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+CPU(s):                                  5
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+5
+               total        used        free      shared  buff/cache   available
+Mem:            17Gi       619Mi        17Gi       224Ki        44Mi        16Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G  1.0M   30G   1% /workspace
+ls: cannot access '/dev/dri': No such file or directory
+git version 2.56.1
+git-lfs/3.6.1 (GitHub; linux amd64; go 1.24.4)
+gh version 2.46.0 (2025-01-13 Debian 2.46.0-3)
+https://github.com/cli/cli/releases/tag/v2.46.0
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+/usr/bin/chromium
+v24.22.3
+Blender 4.3.2
+
+Blender quit
+Python 3.12.14
+Blender Python 3.13.5, NumPy 2.2.4 | seed 7419

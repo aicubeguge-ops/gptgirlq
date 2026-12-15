@@ -1,0 +1,138 @@
+{
+  "Realtime": {
+    "Finger0Tip.L": {
+      "angle_deg": -35,
+      "mesh": "Finger0.L",
+      "max_motion_mm": 12.688,
+      "return_error_mm": 0.0
+    },
+    "Finger1Tip.L": {
+      "angle_deg": -35,
+      "mesh": "Finger1.L",
+      "max_motion_mm": 15.269,
+      "return_error_mm": 0.0
+    },
+    "Finger2Tip.L": {
+      "angle_deg": -35,
+      "mesh": "Finger2.L",
+      "max_motion_mm": 13.847,
+      "return_error_mm": 0.0
+    },
+    "Finger3Tip.L": {
+      "angle_deg": -35,
+      "mesh": "Finger3.L",
+      "max_motion_mm": 11.105,
+      "return_error_mm": 0.0
+    },
+    "Finger4Tip.L": {
+      "angle_deg": -35,
+      "mesh": "Finger4.L",
+      "max_motion_mm": 10.692,
+      "return_error_mm": 0.0
+    },
+    "Finger0Tip.R": {
+      "angle_deg": -35,
+      "mesh": "Finger0.R",
+      "max_motion_mm": 12.688,
+      "return_error_mm": 0.0
+    },
+    "Finger1Tip.R": {
+      "angle_deg": -35,
+      "mesh": "Finger1.R",
+      "max_motion_mm": 15.269,
+      "return_error_mm": 0.0
+    },
+    "Finger2Tip.R": {
+      "angle_deg": -35,
+      "mesh": "Finger2.R",
+      "max_motion_mm": 13.847,
+      "return_error_mm": 0.0
+    },
+    "Finger3Tip.R": {
+      "angle_deg": -35,
+      "mesh": "Finger3.R",
+      "max_motion_mm": 11.105,
+      "return_error_mm": 0.0
+    },
+    "Finger4Tip.R": {
+      "angle_deg": -35,
+      "mesh": "Finger4.R",
+      "max_motion_mm": 10.777,
+      "return_error_mm": 0.0
+    },
+    "Mane.End": {
+      "angle_deg": -12,
+      "mesh": "Hair.Cascade.L",
+      "max_motion_mm": 89.111,
+      "return_error_mm": 0.0
+    }
+  },
+  "High": {
+    "Finger0Tip.L": {
+      "angle_deg": -35,
+      "mesh": "Finger0.L",
+      "max_motion_mm": 12.694,
+      "return_error_mm": 0.0
+    },
+    "Finger1Tip.L": {
+      "angle_deg": -35,
+      "mesh": "Finger1.L",
+      "max_motion_mm": 15.272,
+      "return_error_mm": 0.0
+    },
+    "Finger2Tip.L": {
+      "angle_deg": -35,
+      "mesh": "Finger2.L",
+      "max_motion_mm": 13.846,
+      "return_error_mm": 0.0
+    },
+    "Finger3Tip.L": {
+      "angle_deg": -35,
+      "mesh": "Finger3.L",
+      "max_motion_mm": 11.1,
+      "return_error_mm": 0.0
+    },
+    "Finger4Tip.L": {
+      "angle_deg": -35,
+      "mesh": "Finger4.L",
+      "max_motion_mm": 10.834,
+      "return_error_mm": 0.0
+    },
+    "Finger0Tip.R": {
+      "angle_deg": -35,
+      "mesh": "Finger0.R",
+      "max_motion_mm": 12.694,
+      "return_error_mm": 0.0
+    },
+    "Finger1Tip.R": {
+      "angle_deg": -35,
+      "mesh": "Finger1.R",
+      "max_motion_mm": 15.272,
+      "return_error_mm": 0.0
+    },
+    "Finger2Tip.R": {
+      "angle_deg": -35,
+      "mesh": "Finger2.R",
+      "max_motion_mm": 13.846,
+      "return_error_mm": 0.0
+    },
+    "Finger3Tip.R": {
+      "angle_deg": -35,
+      "mesh": "Finger3.R",
+      "max_motion_mm": 11.1,
+      "return_error_mm": 0.0
+    },
+    "Finger4Tip.R": {
+      "angle_deg": -35,
+      "mesh": "Finger4.R",
+      "max_motion_mm": 10.822,
+      "return_error_mm": 0.0
+    },
+    "Mane.End": {
+      "angle_deg": -12,
+      "mesh": "Hair.Cascade.L",
+      "max_motion_mm": 89.105,
+      "return_error_mm": 0.0
+    }
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "glb": {
+    "meshes": 249,
+    "vertices": 70788,
+    "triangles": 118068,
+    "materials": 8,
+    "uv": true,
+    "bones": 68,
+    "deform": 68,
+    "keys": [
+      "Smile",
+      "Joy",
+      "Blink",
+      "Blink.L",
+      "Blink.R",
+      "Angry",
+      "Sad",
+      "Surprise",
+      "Shy",
+      "Sleepy",
+      "Open",
+      "A",
+      "I",
+      "U",
+      "E",
+      "O"
+    ],
+    "weight_range": [
+      1.0,
+      1.0
+    ],
+    "images": [
+      [
+        "BaseColor",
+        [
+          2048,
+          2048
+        ],
+        true
+      ],
+      [
+        "Normal",
+        [
+          2048,
+          2048
+        ],
+        true
+      ],
+      [
+        "ORM",
+        [
+          2048,
+          2048
+        ],
+        true
+      ]
+    ]
+  },
+  "fbx": {
+    "meshes": 249,
+    "vertices": 65169,
+    "triangles": 118068,
+    "materials": 8,
+    "uv": true,
+    "bones": 68,
+    "deform": 68,
+    "keys": [
+      "Smile",
+      "Joy",
+      "Blink",
+      "Blink.L",
+      "Blink.R",
+      "Angry",
+      "Sad",
+      "Surprise",
+      "Shy",
+      "Sleepy",
+      "Open",
+      "A",
+      "I",
+      "U",
+      "E",
+      "O"
+    ],
+    "weight_range": [
+      1.0,
+      1.0
+    ],
+    "images": [
+      [
+        "BaseColor.png",
+        [
+          2048,
+          2048
+        ],
+        true
+      ],
+      [
+        "Normal.png",
+        [
+          2048,
+          2048
+        ],
+        true
+      ]
+    ]
+  },
+  "obj": {
+    "meshes": 249,
+    "vertices": 65169,
+    "triangles": 118068,
+    "materials": 8,
+    "uv": true,
+    "bones": 0,
+    "deform": 0,
+    "keys": [],
+    "weight_range": [
+      0,
+      0
+    ],
+    "images": [
+      [
+        "BaseColor.png",
+        [
+          2048,
+          2048
+        ],
+        false
+      ]
+    ]
+  },
+  "High": {
+    "meshes": 249,
+    "vertices": 459779,
+    "triangles": 888148,
+    "materials": 8,
+    "uv": true,
+    "bones": 72,
+    "deform": 68,
+    "keys": [
+      "Smile",
+      "Joy",
+      "Blink",
+      "Blink.L",
+      "Blink.R",
+      "Angry",
+      "Sad",
+      "Surprise",
+      "Shy",
+      "Sleepy",
+      "Open",
+      "A",
+      "I",
+      "U",
+      "E",
+      "O"
+    ],
+    "weight_range": [
+      1.0,
+      1.0
+    ],
+    "images": [
+      [
+        "BaseColor.png",
+        [
+          4096,
+          4096
+        ],
+        true
+      ],
+      [
+        "Normal.png",
+        [
+          4096,
+          4096
+        ],
+        true
+      ],
+      [
+        "ORM.png",
+        [
+          4096,
+          4096
+        ],
+        true
+      ]
+    ]
+  },
+  "Realtime": {
+    "meshes": 249,
+    "vertices": 65169,
+    "triangles": 118068,
+    "materials": 8,
+    "uv": true,
+    "bones": 72,
+    "deform": 68,
+    "keys": [
+      "Smile",
+      "Joy",
+      "Blink",
+      "Blink.L",
+      "Blink.R",
+      "Angry",
+      "Sad",
+      "Surprise",
+      "Shy",
+      "Sleepy",
+      "Open",
+      "A",
+      "I",
+      "U",
+      "E",
+      "O"
+    ],
+    "weight_range": [
+      1.0,
+      1.0
+    ],
+    "images": [
+      [
+        "BaseColor.png",
+        [
+          2048,
+          2048
+        ],
+        true
+      ],
+      [
+        "Normal.png",
+        [
+          2048,
+          2048
+        ],
+        true
+      ],
+      [
+        "ORM.png",
+        [
+          2048,
+          2048
+        ],
+        true
+      ]
+    ],
+    "Elbow.L_IK_error_m": 0.00027,
+    "Elbow.R_IK_error_m": 0.00027,
+    "Knee.L_IK_error_m": 0.0,
+    "Knee.R_IK_error_m": 0.0
+  }
+}

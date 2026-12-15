@@ -1,0 +1,77 @@
+{
+  "Blender/GPT-Dragon-Girl-High.blend": {
+    "embedded": {
+      "BaseColor.png": "f1c385560ae161632c6692b0b749d5ace7349c0a5a0b2d1d52e02afe034582a8",
+      "Normal.png": "9d94e398f7250a32c051bba6ad1dc021edae046e7e200679d9d2ac1d3801df4b",
+      "ORM.png": "db8bc085a24710254414cebca27655592930e67709761d72f5e8460e0d578a43"
+    },
+    "texts": [
+      "look.py",
+      "pose.py"
+    ],
+    "triangles": {
+      "Expression": 40480,
+      "Face.Porcelain": 96136,
+      "Tail.Belly": 4096,
+      "Tail.Scale": 22528
+    }
+  },
+  "Blender/GPT-Dragon-Girl-Realtime.blend": {
+    "embedded": {
+      "BaseColor.png": "b88bf5a0bf01b2aaebb8a63b97c89633755e33a2a52d8c1109e3594820a11ca7",
+      "Normal.png": "deb1094389c558842830cc88ad8358f836b750557f77daa60064a4c7712f2c71",
+      "ORM.png": "b4e28e1561a554a6285470e6f8804cf17a6d58d4af9a5339277a54b10185e4c4"
+    },
+    "texts": [
+      "look.py",
+      "pose.py"
+    ],
+    "triangles": {
+      "Expression": 5772,
+      "Face.Porcelain": 8736,
+      "Tail.Belly": 576,
+      "Tail.Scale": 3072
+    }
+  },
+  "Checkpoints/01-Block.blend": {
+    "embedded": {},
+    "texts": [],
+    "triangles": {}
+  },
+  "Checkpoints/02-Face.blend": {
+    "embedded": {},
+    "texts": [],
+    "triangles": {}
+  },
+  "Checkpoints/03-Dragon.blend": {
+    "embedded": {},
+    "texts": [],
+    "triangles": {}
+  },
+  "Checkpoints/04-Gown.blend": {
+    "embedded": {},
+    "texts": [],
+    "triangles": {}
+  },
+  "Checkpoints/05-Finish.blend": {
+    "embedded": {
+      "BaseColor.png": "f1c385560ae161632c6692b0b749d5ace7349c0a5a0b2d1d52e02afe034582a8",
+      "Normal.png": "9d94e398f7250a32c051bba6ad1dc021edae046e7e200679d9d2ac1d3801df4b",
+      "ORM.png": "db8bc085a24710254414cebca27655592930e67709761d72f5e8460e0d578a43"
+    },
+    "texts": [],
+    "triangles": {}
+  },
+  "Checkpoints/06-Rig.blend": {
+    "embedded": {
+      "BaseColor.png": "b88bf5a0bf01b2aaebb8a63b97c89633755e33a2a52d8c1109e3594820a11ca7",
+      "Normal.png": "deb1094389c558842830cc88ad8358f836b750557f77daa60064a4c7712f2c71",
+      "ORM.png": "b4e28e1561a554a6285470e6f8804cf17a6d58d4af9a5339277a54b10185e4c4"
+    },
+    "texts": [
+      "look.py",
+      "pose.py"
+    ],
+    "triangles": {}
+  }
+}

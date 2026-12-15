@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>霜羽 · 版本对照</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1f9;color:#352a4c;font:15px system-ui,"Noto Sans CJK SC",sans-serif;min-height:100dvh}
+main{max-width:1160px;margin:auto;padding:clamp(18px,4vw,60px);display:grid;grid-template-columns:244px minmax(300px,1fr);gap:5vw;align-items:center;min-height:100dvh}
+small{font-size:11px;letter-spacing:.2em;color:#78628d;font-weight:600}h1{margin:14px 0 12px;font:500 28px serif;letter-spacing:.055em;white-space:nowrap}
+p{margin:0;color:#6d627f;font-size:14px;line-height:1.8}
+nav{display:grid;gap:14px;margin:34px 0}
+.group{border-radius:30px;padding:4px;background:#e8e1f0;display:flex}
+button{flex:1;border:0;cursor:pointer;font:500 14px system-ui;background:none;padding:10px 0;border-radius:26px;color:inherit;white-space:nowrap}
+button[aria-pressed=true]{background:#594473;color:white}
+a{display:block;font-size:14px;color:#654d84;text-decoration:none;margin-top:14px}
+a:hover{text-decoration:underline}
+figure{margin:0;position:relative;aspect-ratio:704/624;box-shadow:0 10px 48px #49326216;overflow:hidden;border-radius:24px;background:white;--split:50%;--y:0%;--x:0%}
+figure:focus-within{outline:2px solid #9482b4;outline-offset:4px}
+figure div{position:absolute;inset:0;background-image:url('../Renders/Revision.jpg');background-size:200% 600%;background-position:100% var(--y);background-repeat:no-repeat}
+figure .before{background-position:var(--x) var(--y);clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure b{border-left:2px solid #8566ae;position:absolute;top:0;bottom:0;left:var(--split);transform:translateX(-1px);box-shadow:0 0 4px #fff}
+figure b:after{content:'‹　›';position:absolute;bottom:6%;left:-1px;transform:translate(-50%,0);color:white;white-space:nowrap;padding:6px 9px;border-radius:44px;background:#594473;font-size:18px}
+figure input{position:absolute;margin:0;inset:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y}
+figcaption{display:flex;justify-content:space-between;padding:13px 4px 0;color:#68567e;font-size:13px;letter-spacing:.12em}
+@media(max-width:780px){main{grid-template-columns:1fr;align-content:center;gap:18px}h1{font-size:26px;margin:6px 0}nav{grid-template-columns:1fr 1.25fr;gap:8px;margin:20px 0 12px}button{font-size:13px;padding:8px 0}a{display:inline-block;margin:0 14px 0 0}figure{border-radius:14px}p{font-size:13px}}
+.group{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:24px}
+nav{grid-template-columns:1fr}
+@media(max-width:780px) and (min-width:440px){.group{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<small>✧　DRAGON GIRL　/　1.2</small>
+<h1>霜羽 · 版本对照</h1>
+<p>拖动分隔线，对照同一视角下的两次建模。选择局部可放大查看造型和材质。</p>
+<nav aria-label="对照选项">
+<div class="group" role="group" aria-label="查看部位">
+<button aria-pressed="true" data-angle="0">面部</button><button aria-pressed="false" data-angle="1">侧脸</button><button aria-pressed="false" data-angle="2">礼裙</button>
+<button aria-pressed="false" data-angle="3">龙尾</button><button aria-pressed="false" data-angle="4">全身</button><button aria-pressed="false" data-angle="5">背面</button></div>
+</nav>
+<a id="model" href="./?face=1">旋转查看模型　↗</a>
+<a href="../Renders/Revision.jpg">查看完整对照图　↗</a>
+</section>
+<section>
+<figure aria-label="版本对照滑块">
+<div></div><div class="before"></div><b></b>
+<input type="range" min="0" max="1000" value="500" aria-label="调整左图所占比例">
+</figure>
+<figcaption><span id="label">上一版 · V 1.1</span><span>精修版 · V 1.2</span></figcaption>
+</section>
+</main>
+<script>
+const card=document.querySelector('figure'),range=card.querySelector('input')
+range.oninput=()=>{card.style.setProperty('--split',range.value/10+'%');range.setAttribute('aria-valuetext',range.value/10+'%')}
+for(const button of document.querySelectorAll('button')){
+ button.onclick=()=>{
+  for(const other of button.parentElement.children)other.setAttribute('aria-pressed',String(other===button))
+  card.style.setProperty('--y',String(20*Number(button.dataset.angle))+'%')
+  range.value=500;range.oninput()
+
+ }
+}
+if(location.search.includes('files=1'))document.getElementById('model').href='./?face=1&files=1'
+</script></body></html>
