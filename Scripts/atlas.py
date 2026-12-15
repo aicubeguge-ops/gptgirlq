@@ -41,15 +41,17 @@ def generate(which,N):
   m=[.03,0,.06,.07,.68,.26,.09,0][mat]
   height=np.zeros_like(ao)
   if mat==0:height=.004*np.cos(u*94)*np.sin(v*100)
-  if mat==2:height=.021*np.cos(60*u+v*7)
+  if mat==2:
+   height=.019*np.cos(60*u+v*7)+.005*np.cos(124*u-3*v)
+   co+=(2.7*np.sin(92*u+3*v)+1.25*np.cos(201*u+v*7))[...,None]
   if a['name']=='Tail.Belly':
    height=.11*np.sin(np.pi*v)+.03*np.cos(2*np.pi*u)
    ao-=.09*(v**6+(1-v)**6)
   if mat==3:
-   height=.007*np.sin(u*53+v*5)*np.sin(v*8)
+   height=.009*np.sin(u*53+v*5)*np.sin(v*8)+.012*np.sin(12*u+v*1.5)
    ao-=.09*(np.cos(2*np.pi*u)**12)
   if a['name']=='Tail.Scale':
-   height=.15*np.sin(u*np.pi)*np.sin(v*2.65)+.019*np.cos(u*20)
+   height=.193*np.sin(u*np.pi)*np.sin(v*2.65)+.019*np.cos(u*20)
    ao-=.19*np.cos(u*np.pi)**8+.08*(1-v)
   dv,du=np.gradient(height*inner/5)
   normal=np.dstack([-du,-dv,np.ones_like(dv)])

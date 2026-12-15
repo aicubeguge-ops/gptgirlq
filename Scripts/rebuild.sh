@@ -27,3 +27,6 @@ python Scripts/gltf.py
 python Scripts/craft.py 5
 blender -b -t 3 --factory-startup --python-exit-code 1 -P Scripts/audit.py
 blender -b -t 3 --factory-startup --python-exit-code 1 -P Scripts/motion_check.py
+python Scripts/surface_report.py
+python Scripts/feature.py 5
+blender -b -t 3 --factory-startup --python-exit-code 1 -P Scripts/clearance.py

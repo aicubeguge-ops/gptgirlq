@@ -1,0 +1,86 @@
+{
+  "rt": {
+    "all": {
+      "vertices": 63150,
+      "triangles": 114938,
+      "zero_area": 0
+    },
+    "face": {
+      "vertices": 8513,
+      "triangles": 15748,
+      "zero_area": 0
+    },
+    "Hair.": {
+      "vertices": 12641,
+      "triangles": 24922,
+      "zero_area": 0
+    },
+    "Tail.": {
+      "vertices": 3962,
+      "triangles": 5520,
+      "zero_area": 0
+    },
+    "Wing.": {
+      "vertices": 3002,
+      "triangles": 5908,
+      "zero_area": 0
+    },
+    "Train.": {
+      "vertices": 8928,
+      "triangles": 14784,
+      "zero_area": 0
+    },
+    "Temple.": {
+      "vertices": 1371,
+      "triangles": 2678,
+      "zero_area": 0
+    },
+    "iris_width_depth_height": [
+      38.52,
+      15.648,
+      45.58
+    ]
+  },
+  "high": {
+    "all": {
+      "vertices": 744016,
+      "triangles": 1448934,
+      "zero_area": 0
+    },
+    "face": {
+      "vertices": 107695,
+      "triangles": 211808,
+      "zero_area": 0
+    },
+    "Hair.": {
+      "vertices": 115369,
+      "triangles": 230178,
+      "zero_area": 0
+    },
+    "Tail.": {
+      "vertices": 37281,
+      "triangles": 66462,
+      "zero_area": 0
+    },
+    "Wing.": {
+      "vertices": 28998,
+      "triangles": 57852,
+      "zero_area": 0
+    },
+    "Train.": {
+      "vertices": 169008,
+      "triangles": 324576,
+      "zero_area": 0
+    },
+    "Temple.": {
+      "vertices": 14598,
+      "triangles": 29024,
+      "zero_area": 0
+    },
+    "iris_width_depth_height": [
+      38.581,
+      15.678,
+      45.577
+    ]
+  }
+}

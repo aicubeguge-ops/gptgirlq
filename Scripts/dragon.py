@@ -8,13 +8,18 @@ def lock(name,k,b='Head',tone=0,tw=0,pl=(0,1,0),w=8,d=None):
  def sheen(t,a,p):
   layer=sat(.06+.28*t**2+.47*abs(C(a))**5+.07*S(2*a+t*3)+.09*S(a*6+t*3)+.12*tone)
   hi=np.exp(-((p[...,2]-628-5*C(a*3))/21)**2)+.32*np.exp(-((p[...,2]-385)/31)**2)
-  return colmix('fffbff','bca1e3',layer)+hi[...,None]*np.array([10,14,9])
+  flank=.078*S(8*a+3*t)+.042*C(11*a-4*t)
+  glint=np.exp(-((p[...,2]-(620+5*C(a*5)))/9)**2)
+  layer=sat(layer+flank-.115*glint)
+  return colmix('fffcff','bc9cde',layer)+hi[...,None]*np.array([10,14,9])
  if b=='Mane' and not name.startswith(('Crown','Falls','Fountain','Ribbon')):
   k=np.array(k,float)
   ease=sat((527-k[:,2])/128)
   k[:,0]*=1-.121*ease*np.exp(-((k[:,2]-389)/78)**2)
   k[:,1]+=ease*(8-0.06*k[:,1])
+  # Thin out at the root of the articulated wing, spring back to soft curls below it.
   k[:,3:5]*=1-ease[:,None]*np.array([.13,.18])
+  k[:,0]*=1-.142*ease*np.exp(-((k[:,2]-397)/54)**2)
  if b=='Mane' and not high and name.startswith(('Inner','Layer','Wisp','OuterBack')):
   w=7;d=round((d or len(k)*2.55)*.83)
  return tube('Hair.'+name,k,sheen,2,b,d or round(len(k)*2.55),w,pl,tw)
@@ -38,12 +43,21 @@ for s in (1,-1):
  # Outer accents break up the silhouette of the cascading layers.
  curl('Mist',[[103,89,410,5,5],[162,113,351,13,7],[173,127,309,14,10],[144,147,267,15,9],[147,158,239,8,7],[168,156,229,.2,.2]],'Mane',.07,-.31,w=7,d=21)
  curl('Arc',[[84,97,616,3,3],[115,112,533,5,4],[100,132,464,5,3],[98,152,395,5,4],[127,174,335,5,3],[144,178,321,.1,.1]],'Mane',.13,-.32,w=6,d=23)
+ # Return curls in the negative space below the wing. Thin filaments end independently.
+ curl('Bell',[[94,98,420,19,14],[121,119,339,26,16],[149,134,293,23,14],[137,148,253,22,17],[152,156,218,21,16],[176,151,200,13,11],[166,145,176,8,7],[143,139,173,.2,.1]],'Mane',.12,.47,d=24)
+ curl('Foam',[[109,125,356,8,6],[157,154,316,14,11],[166,166,266,12,8],[151,176,226,9,6],[169,160,202,5,5],[189,141,214,.1,.08]],'Mane',.33,-.51,w=7,d=20)
+ curl('Corkscrew',[[121,138,337,7,7],[142,156,307,15,9],[177,169,283,19,10],[188,169,246,15,12],[176,166,221,12,10],[188,163,195,9,7],[202,162,174,6,5],[194,158,156,3,3],[177,158,155,.12,.1]],'Mane',.45,.68,w=8,d=25)
+ curl('Ripple',[[68,145,472,4,4],[64,163,405,7,6],[90,185,332,11,9],[80,189,297,8,6],[49,183,256,8,5],[76,169,221,.1,.1]],'Mane',.14,-.4,w=6,d=21)
+ curl('Line',[[34,71,681,2,2],[70,127,623,3.9,2],[78,152,556,4,3.3],[70,164,473,3,3],[94,167,392,2.8,2],[122,158,353,.05,.07]],'Mane',.2,.14,w=5,d=20)
+ if high:
+  curl('Pearlline',[[97,90,525,2,2],[117,125,452,4,3.5],[123,151,399,4,3],[145,174,349,5,4],[143,167,298,4,3],[129,155,279,.1,.2]],'Mane',-.5,.28,w=6,d=26)
+  curl('Sway',[[121,110,385,3,2],[132,138,297,4,3],[173,164,258,3,3],[197,162,214,2,2],[189,170,184,.1,.1]],'Mane',-.2,.31,w=5,d=19)
 exec(Path('Scripts/fringe.py').read_text())
 lock('Crown',[[0,-40,675,4,6],[-4,0,704,24,9],[-7,86,689,34,16],[-15,146,618,39,15],[-22,159,508,36,17],[15,167,414,27,19],[29,183,367,22,14],[13,183,335,14,11],[-10,181,333,.1,.1]],'Mane',-.5,.45,w=11,d=29)
 lock('Falls',[[1,16,697,5,4],[21,106,680,21,10],[35,146,608,34,21],[33,158,526,31,21],[-1,177,454,28,17],[-47,182,387,25,17],[-38,178,341,14,11],[-16,175,332,.2,.2]],'Mane',-.35,-.32,w=10,d=26)
 lock('Ribbon',[[-26,129,493,20,13],[-9,163,430,27,15],[11,176,386,25,17],[3,188,343,27,18],[-32,188,305,23,16],[-45,187,265,19,13],[-23,184,227,13,12],[-38,177,204,.1,.2]],'Mane',-.23,-.33,d=26)
 lock('Fountain',[[42,146,467,13,8],[55,163,391,24,17],[30,181,338,21,16],[3,191,281,19,12],[17,187,233,14,11],[6,172,201,.1,.1]],'Mane',.2,.1,d=17)
-lock('CrestHighlight',[[-2,76,700,2,3],[-38,151,615,10,5],[-42,165,519,12,6],[-12,181,455,10,6],[35,198,397,7,5],[34,201,362,4,2],[13,198,338,.1,.1]],'Mane',-.3,.28,w=7,d=30)
+lock('CrestHighlight',[[-2,76,700,2,3],[-38,156,615,8,5],[-42,166,519,8,5],[-12,181,455,10,6],[35,198,397,7,5],[34,201,362,4,2],[13,198,338,.1,.1]],'Mane',-.3,.28,w=7,d=30)
 lock('Tendril',[[4,160,438,3,2],[-30,190,380,8,5],[-20,205,348,8,5],[32,210,319,10,7],[58,203,289,8,5],[53,198,259,5,3],[31,197,252,.1,.1]],'Mane',.13,-.23,w=7,d=24)
 # Horn annuli are part of a single continuous loft
 for s in [-1,1]:
@@ -53,16 +67,16 @@ for s in [-1,1]:
  def ivory(t,a,p):return colmix('fff8fb','bba6d0',.19*(1-t)+.63*np.exp(-(S(8*pi*t-.24)*3.1)**2)+.06*C(4*a))
  tube('Horn'+h,k,ivory,6,'Head',54,12,flute=ridges)
  # ears sculpted funnel
- a=ring(n(18));t=axis(n(6));u=S(a);v=C(a);p=xyz(s*(131+36*t*u),15+47*t*u-18*np.exp(-((t-.81)/.23)**2),503+19*t*v*(1-.42*u)+19*t*u)
- add('Ear.Cup'+h,p,colmix('e7999c','ffede0',sat(t*1.28)),1,'Ear'+h,flip=s<0)
+ a=ring(n(18));t=axis(n(6))*.966+.034;u=S(a);v=C(a);p=xyz(s*(131+36*t*u),15+47*t*u-18*np.exp(-((t-.81)/.23)**2),503+19*t*v*(1-.42*u)+19*t*u)
+ add('Ear.Cup'+h,p,colmix('e7999c','ffede0',sat(t*1.28)),1,'Ear'+h,flip=s<0,cap='pole')
  q=p.copy();q[:,:,1]=27+47*t*u+7*(1-t);q[-1]=p[-1]
- add('Ear.Back'+h,q,skin,1,'Ear'+h,flip=s>0)
+ add('Ear.Back'+h,q,skin,1,'Ear'+h,flip=s>0,cap='pole')
  tube('Ear.Base'+h,mirror([[86,0,497,13,15],[103,5,496,14,14],[117,14,499,12,13],[134,18,505,6,7]],s),skin,1,'Ear'+h,6,8,(0,1,0))
  # wing root and tension ribs
  B='Wing'+h
  tube('Wing.Root'+h,mirror([[32,8,383,12],[60,34,370,12],[91,26,382,10],[133,20,418,9]],s),ice,6,B,12,8)
  tube('Wing.Pike'+h,mirror([[152,29,406,9],[133,25,418,10],[110,22,432,.2]],s),ice,6,B,7,8)
- ribs=[[[132,25,415],[128,20,390],[115,19,373],[93,29,369],[72,37,381]],[[132,25,415],[130,20,389],[122,17,358],[119,15,327],[109,15,313]],[[132,25,415],[152,25,391],[166,24,358],[173,21,322],[174,20,292]],[[132,25,415],[187,28,389],[227,34,354],[255,42,305],[264,48,234]]]
+ ribs=[[[132,25,415],[128,20,390],[115,19,373],[93,29,369],[72,37,381]],[[132,25,415],[130,20,389],[122,17,358],[119,15,327],[109,15,313]],[[132,25,415],[152,25,391],[166,24,358],[173,21,322],[174,20,292]],[[132,25,415],[189,28,387],[227,34,354],[255,42,305],[264,48,234]]]
  for rib in ribs:
   for point in rib:
    point[1]+=max(0,point[0]-132)*.94-5
@@ -71,17 +85,23 @@ for s in [-1,1]:
   rr=[[8,5,4,4,3],[7,4,2.5,2,1],[6,4,3,2,1],[8,7,6,4,.8]][i]
   tube('Wing.Rib%d'%i+h,mirror([p+[r] for p,r in zip(k,rr)],s),ice,6,B,15,7)
  for j in range(3):
-  t=axis(n(12));u=axis(n(8)).T
+  t=.022+.978*axis(n(12));u=axis(n(8)).T
   p=spline(ribs[j],t)*(1-u[...,None])+spline(ribs[j+1],t)*u[...,None]
   p[:,:,0]*=s;p[:,:,1]+=S(pi*u)*14*S(t*pi*.75)
   p[:,:,2]+=(t**3*S(pi*u))*[15,23,43][j]
   p[:,:,0]+=s*(t**3*S(pi*u))*[12,5,9][j]
-  color=colmix('b28ad8','f2ddff',.10+.52*t+.28*S(pi*u))
+  vein=C(pi*u)
+  p[:,:,1]+=.83*S(pi*u)*S(4*pi*u+.9*t)*S(t*pi)
+  color=colmix('b793d9','f7e4ff',.09+.55*t+.23*S(pi*u)+.08*C(4*pi*u+t)*t)
+  color+=np.exp(-((t-.982)/.04)**2)[...,None]*[17,17,14]
   color+=((.21+.65*t)*(C(pi*u)**14)*.85)[...,None]*[14,12,15]
+  if high:
+   for u0 in (.25,.75):
+    strip=p[:,round(u0*(p.shape[1]-1))]-[0,.95,0]
+    tube('Wing.Vein'+h,[list(v)+[.51*(1-i/(len(strip)-.8))+.056] for i,v in enumerate(strip)],'d9bdee',3,B,14,4)
   # close both sides and the perimeter
   surf=np.concatenate([p+np.array([0,-.92,0]),p[:,::-1]+np.array([0,.92,0])],axis=1)
-  add('Wing.Web%d'%j+h,surf,np.concatenate([color,color[:,::-1]],axis=1),3,B,cap=False,flip=s<0)
-  add('Wing.Seam'+h,np.stack([p[-1]-[0,.92,0],p[-1]+[0,.92,0]]),trim,3,B,False)
+  add('Wing.Web%d'%j+h,surf,np.concatenate([color,color[:,::-1]],axis=1),3,B,cap='blade',flip=s>0)
   pipe('Wing.Edge%d'%j+h,p[-1],1.3,'c5a3d7',6,B,10,5)
 # Tail with curved pearlescent scale plates. Dorsal axis follows bend.
 def tf(t,a,lift=0):
@@ -100,12 +120,22 @@ for j in range(16):
  add('Tail.Belly',p,colmix('fff7fa','bc94d7',shade),6,'Tail',False)
  for i in range(8):
   a0=.522+(2*pi-1.044)*(i+.5)/8+(.137 if j%2 else -.137)*S(pi*(i+.5)/8)
-  u=axis(n(3));v=axis(n(4)).T*2-1
+  u=axis(n(4 if high else 3));v=axis(n(5 if high else 4)).T*2-1
   t=t0+(.078-.022*abs(v))*u-.012*abs(v);a=a0+.395*v
   p=tf(t,a,1.21+3.7*(1-v*v)*S(u*2.42)+u*.62)
-  shade=sat(.08+.58*v**4+.45*(1-u)**2+.38*u**8+.11*S(a))
+  shade=sat(.054+.69*v**4+.49*(1-u)**2+.44*u**8+.078*S(a)-.086*np.exp(-((u-.67)/.14)**2))
+  shade+=.072*np.exp(-((abs(v)-.72)/.117)**2)
   add('Tail.Scale',p,colmix('fffbff','b278d3',shade),6,'Tail',False)
 for j in range(8):
- t0=.245+j*.084;point=tf(t0,pi);q=unit(tf(t0+.003,pi)-tf(t0-.003,pi));normal=unit(point-spline(tailkeys,t0)[:3]);r=13-j*.93
- k=[list(point+q*d*r+normal*g*r)+[r*rad,r*rad*.64] for d,g,rad in [(-.4,-.55,1),(.6,.6,.84),(1.9,1.4,.41),(2.8,1.65,.05)]]
+ t0=.245+j*.084;point=tf(t0,pi);q=unit(tf(t0+.003,pi)-tf(t0-.003,pi));normal=unit(point-spline(tailkeys,t0)[:3]);r=15-j*.95
+ k=[list(point+q*d*r+normal*g*r)+[r*rad,r*rad*.64] for d,g,rad in [(-.4,-.55,1),(.6,.6,.84),(1.9,1.66,.41),(3.12,1.92,.037)]]
  tube('Tail.Crest',k,ice,6,'Tail',6,7)
+
+# Concave channel between scapula and curls. This follows the root bones
+# and is shared by the high mesh, retopology and interchange formats.
+for item in groups:
+ if item['bone']!='Mane':continue
+ x,y,z=item['p'].T
+ blend=sat((518-z)/72)*sat((z-196)/90)
+ lim=65+.34*np.maximum(0,abs(x)-83)
+ y+=.75*blend*5*np.logaddexp(0,(lim-y)/5)

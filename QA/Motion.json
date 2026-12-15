@@ -63,7 +63,7 @@
     "Mane.End": {
       "angle_deg": -12,
       "mesh": "Hair.Cascade.L",
-      "max_motion_mm": 89.111,
+      "max_motion_mm": 89.113,
       "return_error_mm": 0.0
     }
   },
@@ -95,7 +95,7 @@
     "Finger4Tip.L": {
       "angle_deg": -35,
       "mesh": "Finger4.L",
-      "max_motion_mm": 10.834,
+      "max_motion_mm": 10.823,
       "return_error_mm": 0.0
     },
     "Finger0Tip.R": {
@@ -125,13 +125,13 @@
     "Finger4Tip.R": {
       "angle_deg": -35,
       "mesh": "Finger4.R",
-      "max_motion_mm": 10.822,
+      "max_motion_mm": 10.823,
       "return_error_mm": 0.0
     },
     "Mane.End": {
       "angle_deg": -12,
       "mesh": "Hair.Cascade.L",
-      "max_motion_mm": 89.105,
+      "max_motion_mm": 89.123,
       "return_error_mm": 0.0
     }
   }

@@ -10,7 +10,7 @@ os.chdir(root)
 stage=int(sys.argv[1]); high='high' in sys.argv
 out=Path('../'+('high' if high else 'rt'))
 np.random.seed(7419)
-def n(x):return max(2,round(x*(2.65 if high else 1)))
+def n(x):return max(2,round(x*(2.92 if high else 1)))
 def unit(a):return a/np.maximum(np.linalg.norm(a,axis=-1,keepdims=True),1.e-9)
 def rgb(c):
  if isinstance(c,str):return np.array(list(bytes.fromhex(c)),float)
@@ -32,8 +32,14 @@ def add(name,p,c,mat=0,bone='Spine',closed=True,cap=False,flip=False,expr='',uv=
  if uv is None:uv=np.stack(np.meshgrid(np.arange(w)/(w if closed else w-1),np.linspace(.004,.996,h)),-1)
  uv=uv.reshape(-1,2);caps=[]
  if cap:
-  for id,row in [(0,ind[0][::-1]),(-1,ind[-1])]:
-   mid=len(pos);pos=np.vstack([pos,p[id].mean(0)]);co=np.vstack([co,co[row].mean(0)]);uv=np.vstack([uv,[.5,.5]])
+  if cap=='blade':
+   # Bridge each opposing pair at the proximal and distal edges.
+   for id in (0,-1):
+    ends=ind[id] if id<0 else ind[id][::-1]
+    quads=[[ends[k],ends[k+1],ends[-k-2],ends[-k-1]] for k in range(w//2-1)]
+    f=np.vstack((f,np.array(quads)))
+  for id,row in ([(0,ind[0][::-1]),(-1,ind[-1])] if cap==True else [(0,ind[0][::-1])] if cap=='pole' else []):
+   mid=len(pos);pos=np.vstack([pos,p[id].mean(0)]);co=np.vstack([co,co[row].mean(0)]);uv=np.vstack([uv,[.5,.004 if id==0 else .996]])
    caps.extend((i,j,mid) for i,j in zip(row,np.roll(row,-1)))
  caps=np.array(caps,int).reshape(-1,3)
  if flip:f=f[:,::-1];caps=caps[:,::-1]
@@ -78,13 +84,13 @@ def mirror(k,s,offset=(0,0,0)):
 from portrait import facey,bed,smooth_profile
 def skinmesh():
  # More rings along the chin and nose. Reserve samples for the narrow jaw turn.
- t=axis(196 if high else 51)
+ t=axis(242 if high else 55)
  z=PchipInterpolator([0,.145,.49,.71,.89,1],[450,462,512,558,643,694])(t)
- a=ring(244 if high else 84)
+ a=ring(288 if high else 84)
  w,d,o,b=smooth_profile(z);x=w*S(a)
  p=xyz(x,np.where(C(a)>=0,facey(x,z),o-np.maximum(1,w)*C(a)),z)
  cheek=np.exp(-((abs(x)-63)/25.6)**2-((z-486)/14.7)**2)*sat(C(a)*2)
- rosy=colmix('fff5f3','ffb2ba',cheek*.36)
+ rosy=colmix('fff5f3','ffb2ba',cheek*.425)
  warm=np.exp(-((abs(x)-48)/50)**2-((z-547)/14)**2)
  add('Face.Porcelain',p,colmix(rosy,'ffcec6',warm*.20),1,'Head',cap=True)
 def blank():

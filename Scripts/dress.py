@@ -15,37 +15,59 @@ def cloth(name,p,c,b='Spine',closed=True,flip=True,thick=1.24):
   for i in [-1,0]:add(name+'.Fold',np.stack([p[:,i],q[:,i]]),lace,0,b,False,flip=(i==-1)^flip)
 def jewel(name,loc,r,b='Spine',width=.69):
  x,y,z=loc
- a=ring(4)+pi/2
- t=np.array([.01,.35,.93,1,.91,.08])[:,None]
- p=xyz(x+r*t*S(a)*width,y+np.array([-.56,-.49,-.19,0,.16,.32])[:,None]*r,z+r*t*C(a))
- add(name+'.Crystal',p,np.array([rgb(s) for s in ['ffffff','eccdff','9955db','734792','b18feb','ebcfff']])[:,None],5,b,cap=True,flip=True)
- border(name+'.Mount',p[3],.11*r+ .28,silver,b,4,w=4)
+ a=ring(8 if high else 4)+pi/2
+ t=np.array([.01,.37,.84,1,.91,.08])[:,None]
+ l=abs(S(a))+abs(C(a))
+ p=xyz(x+r*t*S(a)*width/l,y+np.array([-.56,-.49,-.19,0,.16,.32])[:,None]*r,z+r*t*C(a)/l)
+ co=np.array([rgb(s) for s in ['ffffff','f7e0ff','a781dd','78519a','c1a3ec','ecd7ff']])[:,None]
+ co=co+np.array([0,1,1,.65,.1,0])[:,None,None]*(C(a*2+.48)*23-S(a+.33)*23)[...,None]
+ add(name+'.Crystal',p,co,5,b,cap=True,flip=True)
+ border(name+'.Mount',p[3],.078*r+.22,silver,b,4,w=4)
+ if high and r>=5:
+  # single triangular flash cut above the left facet
+  u=axis(2);v=axis(2).T
+  dx=-.17*(1-u)+.29*u+v*(1-u)*.39
+  dz=.29*(1-u)-.32*u-.04*v
+  add(name+'.Facet',xyz(x+r*width*dx,y-r*(.61-.18*(abs(dx)+abs(dz))),z+r*dz),'fffaff',5,b,False)
 def knot(name,loc,r,b,tilt=0):
  # Six interleaved loops, with an axial wave at each crossing
  x,y,z=loc
  wide=1.365 if name=='Temple' else 1
- g=bead(name+'.Mount', (0,0,0),(r*.94*wide,r*.265,r*.94),'80638c',4,b,7,16)
+ g=bead(name+'.Mount', (0,0,0),(r*.89*wide,r*.154,r*.89),'694d87',4,b,7,16)
  X,Y,Z=g['p'].copy().T
- g['p'][:]=xyz(x+X*cos(tilt)-(Y+r*.40)*sin(tilt),y+(Y+r*.40)*cos(tilt)+X*sin(tilt),z+Z)
+ g['p'][:]=xyz(x+X*cos(tilt)-(Y+r*.36)*sin(tilt),y+(Y+r*.36)*cos(tilt)+X*sin(tilt),z+Z)
  y-=r*.115
- for j in range(6):
-  u=j*pi/3;t=np.linspace(0,2*pi,n(19 if name=='Temple' else 15)+1)
-  xx=.514+.366*C(t);zz=.407*S(t)+.175*C(t)
-  X=wide*r*(cos(u)*xx+sin(u)*zz);Z=r*(cos(u)*zz-sin(u)*xx);Y=r*(.115*S(t-.3)+.052*S(2*t+.8))
-  pts=xyz(x+X*cos(tilt)-Y*sin(tilt),y+Y*cos(tilt)+X*sin(tilt),z+Z)
-  border(name+'.Knot',pts,.144*r,'fff9ff',b,0,False,w=7)
-  knotg=groups[-1];v=knotg['p'][:-2].reshape(len(pts),-1,3)-pts[:,None,:]
-  nface=unit(v)@np.array([sin(tilt),-cos(tilt),0.])
-  tint=colmix('fffbff','aa84c1',sat(1-nface)**1.38*.77)
-  knotg['c'][:-2]=tint.reshape(-1,3)
- bead(name+'.Pearl',loc,r*.184,'ece3ff',4,b,4,8)
+ # One continuous six-loop cord. Opposite crossing heights prevent a flat rosette.
+ count=n(112 if name=='Temple' else (91 if high or name=='Waist' else 66))
+ a=np.linspace(0,2*pi,count+1)[:,None];q=6*a
+ X=wide*r*(.565*C(a)+.303*C(a+q));Z=r*(.565*S(a)+.303*S(a+q))
+ Y=r*(.201*S(q)+.019*C(2*q))
+ mid=xyz(x+X*cos(tilt)-Y*sin(tilt),y+Y*cos(tilt)+X*sin(tilt),z+Z)
+ along=unit(np.roll(mid[:-1],-1,axis=0)-np.roll(mid[:-1],1,axis=0))
+ along=np.concatenate([along,along[:1]])
+ forward=np.array([sin(tilt),-cos(tilt),0.])
+ lateral=unit(np.cross(along,forward));toward=unit(np.cross(lateral,along))
+ a=ring(n(8 if high or name=='Temple' else 6))
+ r0=.128*r*(1+.037*C(3*a-4*q))
+ pts=mid+(r0*C(a))[...,None]*toward+(r0*S(a))[...,None]*lateral
+ shade=sat(.045+.66*(1-np.maximum(0,C(a)))**1.3+.263*S(q)+.085*C(a*3+q*4))
+ add(name+'.Knot',pts,colmix('fffdff','9a75bb',shade),0,b,flip=False)
+ bead(name+'.Pearl',(x+.07*r*sin(tilt),y-.07*r*cos(tilt),z),r*.185,'eee3fa',4,b,4,8)
 def tassel(name,x,y,z,q,b):
  pipe(name+'.String',[[x,y+19,z+10*q],[x,y,z+3*q],[x,y-2,z-10*q],[x,y-4,z-34*q]],1.4*q,silver,4,b,4,5)
  bead(name+'.Bead',(x,y-2,z-5*q),4.6*q,ice,4,b,4,7)
  jewel(name,[x,y-4,z-18*q],10.7*q,b)
  bead(name+'.Bead',(x,y-5,z-32*q),4.5*q,silver,4,b,4,7)
  k=[[x,y-5,z-33*q,3*q],[x,y-6,z-38*q,6*q],[x+q,y-7,z-58*q,7*q],[x+q,y-7,z-68*q,8*q],[x+q,y-7,z-69*q,6*q]]
- g=tube(name+'.Tassel',k,lace,0,b,8,12,flute=lambda t,a:1+.094*C(6*a))
+ g=tube(name+'.Tassel',k,lace,0,b,10 if high else 7,16 if high else 10,flute=lambda t,a:1+.072*C(9*a+.32*t))
+ if high:
+  for index in range(13):
+   a=2*pi*index/13
+   path=[]
+   for k0 in [0,.19,.47,.73,1]:
+    rad=(5.2+2.63*k0)*q
+    path.append([x+q*k0+rad*sin(a+.24*k0),y-6.3-k0-rad*cos(a+.24*k0),z-q*(38+(30.2+1.5*sin(4*a))*k0)])
+   pipe(name+'.Filament',path,.38*q,'e2ccf4' if index%3 else 'fffaff',0,b,6,4)
  for i in [-1,0,1]:
   pipe(name+'.Thread',[[x+i*q*2,y-5*q-6,z-39*q],[x+i*q*3,y-6*q-6,z-53*q],[x+q+i*q*4,y-7*q-7,z-67*q]],.55*q,trim,4,b,4,4)
 # High collar, fitted bodice, satin yoke and raised bias tape
@@ -85,10 +107,11 @@ def gown(t,a):
  wave=S(9*a+t*1.5)+.48*C(14*a-t*1.3)
  r=1+(.014+.059*t**1.7)*wave
  return xyz((50+54*t**1.18)*S(a)*r,-6-(44+54*t**1.06)*C(a)*r,311-t*(201-8*C(a)+8*S(3*a+.34)+7*S(a))+t**2*4*wave)
-t=axis(n(13));a=ring(n(60 if high else 54))
-p=gown(t,a);cloth('Skirt.Ivory',p,colmix(silk,'d8bff6',sat(.03+.23*t*(-S(a*9+1.5*t)))), 'Skirt')
+# Back-open overskirt. The fitted undertrain covers the opening beneath the tail.
+t=axis(n(16 if high else 14));a=axis(n(62 if high else 47)).T*4.02-2.01
+p=gown(t,a);cloth('Skirt.Ivory',p,colmix(silk,'d8bff6',sat(.03+.23*t*(-S(a*9+1.5*t)))), 'Skirt',False)
 for v,r,c in [(1,1.45,trim),(.956,1.25,'c6a3eb'),(.925,.86,'d3b4ed')]:
- p=gown(np.array([[v]]),a)[0];p[:,:2]*=1.017;border('Skirt.Welt',p,r,c,'Skirt')
+ p=gown(np.array([[v]]),a)[0];p[:,:2]*=1.017;border('Skirt.Welt',p,r,c,'Skirt',close=False)
 for j in range(-10,11):
  a0=j*.13;u=np.array([a0-.05,a0,a0+.05,a0,a0-.05]);v=np.array([.91,.87 if j%2==0 else .89,.91,.944,.91])
  p=gown(v,u);p[:,:2]*=1.026;border('Skirt.Lattice',p,1,'cfaced','Skirt',0,False,4)
@@ -102,47 +125,76 @@ for j in range(-10,10):
 for s in (-1,1):
  h=side(s);b='Train'+h
  for j in range(2):
-  t=axis(n(22 if high else 17));u=axis(n(36 if high else 29)).T
-  a=.79+j*.53+u*(2.36-j*.53-.18*S(t*pi)**2)
+  t=axis(n(26 if high else 14));u=axis(n(41 if high else 24)).T
+  # The back slit opens only at the actual tail exit. Hem returns to overlap.
+  gap=(.94+.05*j)*sat((.57-t)/.31)+.13*sat((.73-t)/.27)
+  a=.81+j*.44+u*(pi+.027-.81-j*.44-gap)
   a=a+.052*S(7*pi*t+u*3+j*.7)*(1-u)**2
-  waves=S(12*a+3*t+j*1.4)+.33*C(21*a-4*t)
+  waves=S(12*a+2.9*t+j*1.4)+.32*C(18*a-3.4*t)
   f=(t**.71)*(.073*waves+.055*S(7*pi*t+j)*(1-u)**3)
   rx=(57+112*t**.91-36*j*t)*(1+f)
   ry=(51+88*t-32*j*t)*(1+f)
   z=311-(311-j*35)*t+4*S(a*9+t)*t-(1-u)*t*S(4*pi*t+j)*8+8*t
   z+=np.maximum(0,2-z)
-  p=xyz(rx*S(a)*s,7+30*t-ry*C(a),z)
+  p=xyz(rx*S(a)*s,7+30*t-ry*C(a)+s*u**5*2.75,z)
   # stagger the two linings
+  # Ease forward under the caudal arc, retaining generous ease at the side seams.
   p[:,:,1]+=1*j
+  def outside(p,d):
+   x,y,z=np.moveaxis(p,-1,0)
+   f=sat((316-z)/196)
+   radial=(1.13+sat((z-283)/26)*.04)/(np.sqrt((x/(50+54*f**1.18))**2+((y+6)/(44+54*f**1.06))**2)+1e-6)
+   rad=1+np.maximum(0,radial-1)*sat((z-72)/27)
+   return xyz(x*rad,(y+6)*rad-6,z)
+  p=outside(p,0)
+  x,y,z=np.moveaxis(p,-1,0)
+  under=np.interp(z,[0,58,111,148,193,225,260,316],[104,83,65,53,41,31,22,23])
+  clearance=under+.00275*(x+12)**2-8*j+3.6*C(12*a+2*t)
+  y[:]=y-np.logaddexp(0,(y-clearance)*.18)/.18
+  x+=s*22*sat((y+2)/20)*sat((z-114)/50)*sat((300-z)/59)
+  y+=u**4*(s*1.9)
+  p=xyz(x,y,z)
   cloth('Train.Layer%d'%j+h,p,colmix('fef8ff','c8a5eb',sat(.23-.22*waves+.16*j)),b,False,s>0)
   for pts in [p[:,0],p[-1]]:
    border('Train.Piping'+h,pts,1.75,trim,b,0,False)
   # Ruffle strip lies in front of the opening, with a rolled edge
-  edge=p[:,0];v=axis(n(7)).T;tt=axis(n(55));a0=.667+j*.31
-  wave=S(2*pi*(3.15*tt+.18*v+j*.38)+.35)
-  q=(21+37*tt)*v
-  base=(56+121*tt**.91-8*j*tt)
-  x=base*sin(a0)+q*.43+(wave*(8+16*tt))*(.33+v*.91)
-  y=-2+20*tt-(55+90*tt)*cos(a0)-q*(1.17-.34*wave)
-  z=305-286*tt+(v*15+2)*C(6.30*pi*tt+1.13*v+j*2.38+.35)+9*j
-  z=np.maximum(z,2)
+  # Draft from the stitched edge to the free spiral. An integrated bias
+  # curve leads the ridge into the valley. Widen the outermost scallop at the foot.
+  edge=p[:,0];v=axis(n(10 if high else 6)).T;tt=axis(n(64 if high else 45))
   basep=spline(edge,tt)
-  # stitched seam follows the cut edge of the train exactly
-  p=xyz(s*x,y+v*23*tt,z)
-  p=basep*(1-v[...,None])+p*v[...,None]
-  p[:,:,0]+=s*7*S(np.pi*v)*wave
-  p[:,:,1]-=S(np.pi*v)*11
-  cloth('Train.Flounce'+h,p,colmix('fffaff','cdb0ef',.36+.28*wave),b,False,s<0)
-  border('Train.Roll'+h,p[:,-1],1.16,'c5abe1',b,0,False)
+  phase=2*pi*(3.46*tt+.11*v+.35*j)+.26-.42*C(2*pi*tt)
+  wave=S(phase);slide=C(phase)
+  width=(11+13*tt**.79)*(1+.3*j)
+  free_x=48+44*tt**.86+j*(15+26*tt)+width*(wave*.83+.24*slide-.12*C(phase*2))
+  free_y=-59-48*tt+j*15+(10+12*tt)*slide-7*wave
+  free_z=304-(292-6*j)*tt+(16+6*tt)*slide-5.1*wave-3.45*S(phase*2)
+  free_z=np.maximum(free_z,2.8)
+  outward=xyz(s*free_x,free_y,free_z)
+  p=basep*(1-v[...,None])+outward*v[...,None]
+  p[:,:,0]+=s*S(pi*v)*(6.5*wave+3)
+  p[:,:,1]-=S(pi*v)*(9-3*slide)
+  p[:,:,2]+=S(pi*v)*6*slide
+  p[:,:,2]=np.maximum(2.4,p[:,:,2])
+  p=outside(p,1)
+  color=colmix('fffaff','cfa3ef',sat(.12-.082*slide+.17*wave+.21*(1-v)**2))
+  cloth('Train.Flounce'+h,p,color,b,False,s<0,.87)
+  border('Train.Roll'+h,p[:,-1],1.17,'b597da',b,0,False,5)
+  if high:
+   for idx in [-3,-5]:
+    border('Train.Bias'+h,p[:,idx]+[0,-.38,0],.45 if idx==-3 else .36,'e1c4f6',b,0,False,4)
+  border('Train.Bind'+h,p[-1],.96,'dabee9',b,0,False,4)
  # Detachable double bell sleeves and shoulder lace
  for j,(v1,v2,r1,r2) in enumerate([(0,1,15,22),(.04,.56,17,28),(.42,.98,19,33),(-.01,.16,18,20),(.92,1.13,15,16)]):
-  t=axis(n(6 if high or j in (1,2) else 5));a=ring(n(24 if high else 20));u=v1+(v2-v1)*t
+  t=axis(n(8 if high else 6 if j in (1,2) else 4));a=ring(n(24 if high else 18));u=v1+(v2-v1)*t
   w=S((6 if j in [1,2] else 8)*a+t)*t
   r=(r1+(r2-r1)*t**1.59)*(1+w*.126)
   p=xyz(s*(62+40*u+.886*S(a)*r),-5-22*u-r*C(a),392-88*u+.45*S(a)*r+w*3.3)
   b='Arm'+h
   cloth('Sleeve.%d'%j+h,p,colmix(silk,'d6b4f0',sat(.12-.22*w)),b,True,s>0)
   border('Sleeve.Lace'+h,p[-1],1.15,trim,b)
+  if high and j in (1,2):
+   for i in [-3,-4]:
+    border('Sleeve.Faggoting'+h,p[i],.61,'d3b7f1',b,0,True,4)
   if j==3:
    border('Sleeve.Band'+h,p[0],1.65,trim,b)
    jewel('Sleeve',(s*67,-27,385),5.1,b)
@@ -161,6 +213,12 @@ for s in (-1,1):
 
  knot('Shoe',(s*29,-55,29),12,b,s*.1)
  tassel('Garter',s*51,-8,72,.55,b)
+# Floating back lining follows the pelvis underneath the tail root.
+# It stops above the heels and below the first caudal joint.
+t=axis(n(11));v=axis(n(22)).T*2-1
+p=xyz(v*(67+31*t),29+37*t**1.48+2*C(3*pi*v)-7*v*v,223-211*t+t*t*S(4*pi*v)*4)
+cloth('Underskirt',p,'ebddf9','Pelvis',False,False)
+border('Underskirt.Welt',p[-1],1.07,trim,'Pelvis',0,False)
 # applique knots, crystals, silver chain and tassels
 for s in [-1,1]:
  h=side(s);b='Tassel'+h
@@ -198,3 +256,18 @@ for part in groups:
   x-=d*.36;y+=d*.64
   pressed=np.exp(-((y+27)/33)**4-((z-510)/51)**4)
   x-=np.maximum(0,x-128)*pressed
+
+if high:
+ for s in (-1,1):
+  for j in range(10):
+   a0=s*(.06+j*.127)
+   u=np.linspace(0,pi,15)
+   pt=gown(.891-.023*S(u),a0+.047*C(u));pt[:,:2]*=1.03
+   border('Skirt.Petals',pt,.48,'b992dc','Skirt',0,False,w=4)
+   if j%2:bead('Skirt.Pearl',pt[7],1.56,'fff8fd',4,'Skirt',4,6)
+  for j in range(6):
+   a0=s*(.165+.225*j)
+   u=np.linspace(0,pi,12)
+   a=a0+.101*C(u)
+   pt=xyz(22.8*S(a),-7-23.9*C(a),443-4.3*S(u))
+   border('Collar.Pearl',pt,.57,'e5cbf6','Spine',0,False,4)

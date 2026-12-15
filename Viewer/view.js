@@ -11,6 +11,32 @@ const options=['Neutral','Smile','Joy','Blink','Blink.L','Blink.R','Angry','Sad'
 const cn=['自然','微笑','开心','闭眼','左眨眼','右眨眼','生气','委屈','惊讶','害羞','困倦','张嘴','A','I','U','E','O']
 options.forEach((v,j)=>$('#expr').add(new Option(j>11?'口型 '+v:'表情 · '+cn[j],v)))
 const actors=[]
+let folding=0,goal=0
+const hinges=[]
+function bindFold(root){
+ // Convert the six axes of the Blender test pose into each bone's rest space.
+ root.updateMatrixWorld(true)
+ const bones=new Map()
+ root.traverse(o=>{if(o.isBone)bones.set(o.name.replaceAll('.',''),o)})
+ function attach(label,xyz,angle){
+  const bone=bones.get(label),rest=bone.quaternion.clone()
+  const axis=new T.Vector3(...xyz).normalize().applyQuaternion(bone.getWorldQuaternion(new T.Quaternion()).invert())
+  hinges.push({bone,rest,fold:rest.clone().multiply(new T.Quaternion().setFromAxisAngle(axis,angle*Math.PI/180))})
+ }
+ for(const [end,sign] of [['L',1],['R',-1]]){
+  attach('Wing'+end,[0,sign,0],5)
+  attach('WingTip'+end,[-.65,-.32*sign,-.65*sign],34)
+ }
+ attach('Mane',[1,0,0],5)
+ attach('ManeEnd',[1,0,0],-12)
+ $('#wing').disabled=false
+}
+function setWing(v){
+ goal=v
+ $('#wing').setAttribute('aria-pressed',String(!!goal))
+ $('#wing').textContent=goal?'展翼':'收翼'
+}
+$('#wing').onclick=()=>setWing(1-goal)
 function express(){
  const name=$('#expr').value
  for(const item of actors){item.morphTargetInfluences.fill(0);const id=item.morphTargetDictionary[name];if(id!==undefined)item.morphTargetInfluences[id]=1}
@@ -52,7 +78,7 @@ $('#portrait').onclick=()=>{
  cam.position.copy(controls.target).add(direction);cam.zoom=portrait?zoomHead():1
  cam.updateProjectionMatrix();controls.update();toggleLabel();draw()
 }
-$('#reset').onclick=()=>{portrait=false;$('#expr').value='Neutral';express();view(0)}
+$('#reset').onclick=()=>{setWing(0);portrait=false;$('#expr').value='Neutral';express();view(0)}
 $('#dl').onclick=()=>$('dialog').showModal()
 if(location.search.includes('files=1'))$('#bundle').hidden=false
 controls.addEventListener('start',()=>{rotate(false);clear()})
@@ -72,15 +98,37 @@ new GLTFLoader().load('../Models/GPT-Dragon-Girl.glb',g=>{
  if(o.morphTargetDictionary)actors.push(o)
  const m=o.material
  if(m.name.includes('Iris'))o.material=new T.MeshBasicMaterial({map:m.map,side:T.DoubleSide})
- else {m.transmission=0;if(m.name.includes('Peach')){m.emissiveMap=m.map;m.emissive.setRGB(.731,.713,.713);m.color.setScalar(.275)}if(m.name.includes('Moonlight')){m.emissiveMap=m.map;m.emissive.setRGB(.31,.29,.36);m.color.setScalar(.72)}m.metalness*=.66;m.roughness=Math.max(.45,m.roughness);m.side=T.DoubleSide}
+ else {m.transmission=0;if(m.name.includes('Peach')){m.emissiveMap=m.map;m.emissive.setRGB(.731,.713,.713);m.color.setScalar(.275)}if(m.name.includes('Moonlight')){m.emissiveMap=m.map;m.emissive.setRGB(.31,.29,.36);m.color.setScalar(.72)}m.metalness*=.66;m.roughness=Math.max(.45,m.roughness);m.side=T.DoubleSide
+  if(m.name.includes('Wing')){
+   // Treat the two faces of the closed web as tinted thin sheets.
+   m.transparent=true;m.depthWrite=false;m.opacity=.64;m.roughness=.48;m.side=T.DoubleSide
+   o.renderOrder=2
+  }else if(/Satin|Moonlight|Pearl|Silver|Amethyst/.test(m.name)){
+   m.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>', `
+      float glaze = pow(1.0 - abs(dot(normal,normalize(vViewPosition))),3.2);
+      outgoingLight=mix(outgoingLight,vec3(.18,.095,.27),.49*glaze);
+      #include <opaque_fragment>
+    `)
+   }
+  }
+ }
  })
- world.add(g.scene);express();$('#status').remove()
+ world.add(g.scene);bindFold(g.scene);express();$('#status').remove()
  document.body.dataset.loaded=String(actors.length)
 },undefined,err=>{console.error(err);$('#status').textContent='加载失败，请从项目根目录启动 HTTP 服务。'})
 const clock=new T.Clock()
 function step(){
  requestAnimationFrame(step)
  const dt=clock.getDelta()
+ if(folding!==goal){
+  const t=matchMedia('(prefers-reduced-motion:reduce)').matches?1:Math.min(1,Math.max(.012,dt)*1.48)
+  folding=goal?Math.min(1,folding+t):Math.max(0,folding-t)
+  const phase=folding*folding*(3-2*folding)
+  for(const h of hinges)h.bone.quaternion.slerpQuaternions(h.rest,h.fold,phase)
+  document.body.dataset.fold=String(folding)
+  draw()
+ }
  if(controls.autoRotate)controls.update(Math.min(dt,.1))
  if(dirty){shadow.quaternion.copy(cam.quaternion);renderer.render(world,cam);dirty=false}
 }

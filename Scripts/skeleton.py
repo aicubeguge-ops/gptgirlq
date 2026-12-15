@@ -14,7 +14,7 @@ def make_rig(scene):
  bone('Root',[0,0,0],[0,0,65]);bone('Pelvis',[0,0,251],[0,0,308],'Root')
  bone('Spine',[0,0,308],[0,-4,414],'Pelvis');bone('Neck',[0,-4,414],[0,-5,468],'Spine')
  bone('Head',[0,-5,468],[0,-5,670],'Neck')
- bone('Mane',[0,55,600],[0,120,367],'Head')
+ bone('Mane',[0,55,600],[0,120,367],'Spine')
  bone('Mane.End',[0,120,367],[0,148,224],'Mane')
  bone('Ahoge',[-10,-63,708],[-12,-54,787],'Head')
  bone('Pendant',[139,-23,556],[139,-30,454],'Head')
@@ -71,21 +71,31 @@ def weights(g):
  if b.startswith('Wing'):return blend(b,'WingTip'+h,clip((x-112)/48))
  if b=='Neck':return blend('Neck','Head',clip((z-436)/29))
  if b=='Mane':
-  u=clip((545-z)/128);v=clip((406-z)/149)
+  u=clip((563-z)/110);u=u*u*(3-2*u);v=clip((394-z)/131)
   return {'Head':1-u,'Mane':u-v,'Mane.End':v}
 
  if b.startswith('Lock'):return blend('Head',b,clip((585-z)/101))
  if b=='Spine':return blend('Pelvis','Spine',clip((z-298)/65))
- if b.startswith('Train') or b=='Skirt':return blend('Pelvis',b,clip((308-z)/111))
+ if b.startswith('Train') or b=='Skirt':
+  # Drape sections follow the overskirt near the knee instead of cutting through it.
+  t=clip((308-z)/111)
+  if b=='Skirt':return blend('Pelvis',b,t)
+  u=clip((60-p[:,1])/68)*clip((z-34)/68)*.9
+  return {'Pelvis':1-t,'Skirt':u*t,b:(1-u)*t}
  return {b:one}
 def assign(o,parts,r):
  offset=0;sets=defaultdict(lambda:defaultdict(list))
  for g in parts:
   values=weights(g)
   assert np.allclose(sum(values.values()),1)
-  for b,arr in values.items():
+  # Quantise to a thousandth without letting the total drift on three-bone blends.
+  raw=np.array(list(values.values()))
+  units=np.rint(raw*1000).astype(int)
+  units[raw.argmax(axis=0),np.arange(raw.shape[1])]+=1000-units.sum(axis=0)
+  assert units.min()>=0 and np.all(units.sum(axis=0)==1000)
+  for b,quantised in zip(values,units):
    assert b in r.data.bones,b
-   for i,q in enumerate(np.rint(arr*1000).astype(int)):
+   for i,q in enumerate(quantised):
     if q:sets[b][q].append(offset+i)
   offset+=len(g['p'])
  for b,ww in sets.items():

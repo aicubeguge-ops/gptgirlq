@@ -1,34 +1,34 @@
 {
   "Blender/GPT-Dragon-Girl-High.blend": {
     "embedded": {
-      "BaseColor.png": "f1c385560ae161632c6692b0b749d5ace7349c0a5a0b2d1d52e02afe034582a8",
-      "Normal.png": "9d94e398f7250a32c051bba6ad1dc021edae046e7e200679d9d2ac1d3801df4b",
-      "ORM.png": "db8bc085a24710254414cebca27655592930e67709761d72f5e8460e0d578a43"
+      "BaseColor.png": "08bada39a02f85beace5052ea4229cad37f4a24db299f024e4a7d526e70349b6",
+      "Normal.png": "f2b3a0e15e82daf60a02efe64574baf28bd48c44c51ed5897fd73ac7e1be333b",
+      "ORM.png": "2e01cdedcd5ee5638949727f21ec078cf49898da2798b2379904d5d616f8ca3b"
     },
     "texts": [
       "look.py",
       "pose.py"
     ],
     "triangles": {
-      "Expression": 40480,
-      "Face.Porcelain": 96136,
-      "Tail.Belly": 4096,
-      "Tail.Scale": 22528
+      "Expression": 71840,
+      "Face.Porcelain": 139968,
+      "Tail.Belly": 5184,
+      "Tail.Scale": 46080
     }
   },
   "Blender/GPT-Dragon-Girl-Realtime.blend": {
     "embedded": {
-      "BaseColor.png": "b88bf5a0bf01b2aaebb8a63b97c89633755e33a2a52d8c1109e3594820a11ca7",
-      "Normal.png": "deb1094389c558842830cc88ad8358f836b750557f77daa60064a4c7712f2c71",
-      "ORM.png": "b4e28e1561a554a6285470e6f8804cf17a6d58d4af9a5339277a54b10185e4c4"
+      "BaseColor.png": "af1ee8868c6fa88c4c050ab48d0079a4a92c19433f74cc0a52073c690f834858",
+      "Normal.png": "2bc1f9db899e7c79dc61c38d946e1ddd60148306da65c0ae30177d2ea6e4c681",
+      "ORM.png": "4486cd99b30b7301b8590e4658fc0ec26cd132b8612dc895ddf4b1a793595c1a"
     },
     "texts": [
       "look.py",
       "pose.py"
     ],
     "triangles": {
-      "Expression": 5772,
-      "Face.Porcelain": 8736,
+      "Expression": 6340,
+      "Face.Porcelain": 9408,
       "Tail.Belly": 576,
       "Tail.Scale": 3072
     }
@@ -55,18 +55,18 @@
   },
   "Checkpoints/05-Finish.blend": {
     "embedded": {
-      "BaseColor.png": "f1c385560ae161632c6692b0b749d5ace7349c0a5a0b2d1d52e02afe034582a8",
-      "Normal.png": "9d94e398f7250a32c051bba6ad1dc021edae046e7e200679d9d2ac1d3801df4b",
-      "ORM.png": "db8bc085a24710254414cebca27655592930e67709761d72f5e8460e0d578a43"
+      "BaseColor.png": "08bada39a02f85beace5052ea4229cad37f4a24db299f024e4a7d526e70349b6",
+      "Normal.png": "f2b3a0e15e82daf60a02efe64574baf28bd48c44c51ed5897fd73ac7e1be333b",
+      "ORM.png": "2e01cdedcd5ee5638949727f21ec078cf49898da2798b2379904d5d616f8ca3b"
     },
     "texts": [],
     "triangles": {}
   },
   "Checkpoints/06-Rig.blend": {
     "embedded": {
-      "BaseColor.png": "b88bf5a0bf01b2aaebb8a63b97c89633755e33a2a52d8c1109e3594820a11ca7",
-      "Normal.png": "deb1094389c558842830cc88ad8358f836b750557f77daa60064a4c7712f2c71",
-      "ORM.png": "b4e28e1561a554a6285470e6f8804cf17a6d58d4af9a5339277a54b10185e4c4"
+      "BaseColor.png": "af1ee8868c6fa88c4c050ab48d0079a4a92c19433f74cc0a52073c690f834858",
+      "Normal.png": "2bc1f9db899e7c79dc61c38d946e1ddd60148306da65c0ae30177d2ea6e4c681",
+      "ORM.png": "4486cd99b30b7301b8590e4658fc0ec26cd132b8612dc895ddf4b1a793595c1a"
     },
     "texts": [
       "look.py",

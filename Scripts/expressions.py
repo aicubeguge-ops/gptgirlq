@@ -12,10 +12,10 @@ def deform(g,key):
   u=x/2.56;v=(z-474.07+1.14*u*u)/.73
   x[:]=u*w;z[:]=474.07+u*u*b+v*h-.26*h+.13
   if tag=='mouth':
-   y[:]=facey(x,z)-1.02-.17*(1-u*u-v*v)+min(1,h/4)*.30*(1-u*u-v*v)
+   y[:]=facey(x,z)-1.1-(.51-min(1,h/3)*.48)*(1-u*u-v*v)
   elif h>=1.9 and (tag=='tongue' or key in ('Joy','Open','A','I','E')):
-   y[:]=facey(x,z)-1.41-.29*(1-u*u)
-  else:y[:]=facey(x,z)+.75
+   y[:]=facey(x,z)-1.6-.32*(1-u*u)
+  else:y[:]=facey(x,z)-.71
   return p
  before=bed(x,z)
  if tag.startswith('brow'):
@@ -30,7 +30,7 @@ def deform(g,key):
   if tag.startswith('lash'):curve+=(z-534)*.29
   if tag.startswith('fold'):curve+=7+(z-539)*.4
   dz=(curve-z)*close
-  if close==1 and tag.startswith(('eye','spark')):y+=7
+  if close==1 and tag.startswith(('eye','spark')):y+=.36
   if key=='Angry':dz+=u*8-3
   if key=='Sad':dz-=u*6
   if key=='Smile':dz+=1.4*np.exp(-((z-495)/8)**2)

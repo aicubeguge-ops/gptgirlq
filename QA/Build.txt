@@ -1,16 +1,19 @@
-Revision 1.2.0, Blender 4.3.2, seed 7419.
+Revision 1.3.0, Blender 4.3.2, seed 7419.
 See Scripts/rebuild.sh for the full build sequence. Single-author CPU geometry pipeline.
-Realtime: 746 surface groups before grouping, 118068 triangles.
-High: 746 surface groups before grouping, 888148 triangles.
+Realtime: 740 surface groups before grouping, 114938 triangles.
+High: 958 surface groups before grouping, 1448934 triangles.
 Export: GLB without Draco. Shared ORM sampler warning; common sampling settings.
 Portable relative FBX strings enabled. MTL paths relative to Models/.
 Additional tests from the project root:
 python Scripts/gltf.py
 blender -b -t 2 --factory-startup --python-exit-code 1 -P Scripts/audit.py
 blender -b -t 2 --factory-startup --python-exit-code 1 -P Scripts/motion_check.py
-python Scripts/webtest.py http://127.0.0.1:8142/Viewer/
-python Scripts/compare_test.py http://127.0.0.1:8142/Viewer/
-Pose hashes from evaluated realtime mesh at frames 1 and 91:
-b0ea60e029444e69ef2c88880bdc8acd368baf27aeaa515abe0c1af8f9fe6451  pose0.bin
-b0ea60e029444e69ef2c88880bdc8acd368baf27aeaa515abe0c1af8f9fe6451  pose6.bin
-70788 118068 68 16 b27368f0685e0451b56b98b3588bbe2e98ab6f036c216f10d0b9b40b2af23ca2
+python Scripts/webtest.py http://127.0.0.1:8144/Viewer/
+python Scripts/compare_test.py http://127.0.0.1:8144/Viewer/
+python Scripts/surface_report.py
+python Scripts/feature.py 5
+blender -b -t 3 --factory-startup --python-exit-code 1 -P Scripts/clearance.py
+Pose hashes for frame 1 and frame 91:
+043d588a70234312264ad22dce009850090259f5437839444d2d9f491a312f28  pose0.bin
+043d588a70234312264ad22dce009850090259f5437839444d2d9f491a312f28  pose6.bin
+68840 114938 68 16 f575061e997dd078050cc56616497bf46fbf5572357e3f316942a8fa75a9ed9a

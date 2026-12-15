@@ -1,8 +1,8 @@
 {
   "glb": {
-    "meshes": 249,
-    "vertices": 70788,
-    "triangles": 118068,
+    "meshes": 267,
+    "vertices": 68840,
+    "triangles": 114938,
     "materials": 8,
     "uv": true,
     "bones": 68,
@@ -57,9 +57,9 @@
     ]
   },
   "fbx": {
-    "meshes": 249,
-    "vertices": 65169,
-    "triangles": 118068,
+    "meshes": 267,
+    "vertices": 63150,
+    "triangles": 114938,
     "materials": 8,
     "uv": true,
     "bones": 68,
@@ -106,9 +106,9 @@
     ]
   },
   "obj": {
-    "meshes": 249,
-    "vertices": 65169,
-    "triangles": 118068,
+    "meshes": 267,
+    "vertices": 63150,
+    "triangles": 114938,
     "materials": 8,
     "uv": true,
     "bones": 0,
@@ -130,9 +130,9 @@
     ]
   },
   "High": {
-    "meshes": 249,
-    "vertices": 459779,
-    "triangles": 888148,
+    "meshes": 290,
+    "vertices": 744016,
+    "triangles": 1448934,
     "materials": 8,
     "uv": true,
     "bones": 72,
@@ -187,9 +187,9 @@
     ]
   },
   "Realtime": {
-    "meshes": 249,
-    "vertices": 65169,
-    "triangles": 118068,
+    "meshes": 267,
+    "vertices": 63150,
+    "triangles": 114938,
     "materials": 8,
     "uv": true,
     "bones": 72,
